@@ -58,6 +58,8 @@ Card JSON files go under `files/WeissSchwarz-JP-DB/` or `files/WeissSchwarz-ENG-
    `TcgCardImportService` calls `TcgCardWeissSchwarzLoader` for every `*.json` file. The loader creates the game and set
    if needed, inserts the Postgres card unless card number and rarity exist, and inserts the MongoDB document unless the
    `findId` exists. Rows without a string `rarity` are skipped. The document has no embedding yet.
+   See [loaders.md](loaders.md) for the extension contract, the records a loader must create, and the wiring change
+   required before a second loader can be selected.
 2. **Vectorize**: `make sf c="ai:store:vectorize --regex=<pattern>"` (`VectorizeCommand`). It selects documents with
    `embeddingVector` null whose `findId` matches the case-insensitive regex (default `.*`), embeds them in chunks (`--chunk-size`, default 50)
    through the `ai.vectorizer.voyage` service and writes the vector back. A failing chunk is reported as an error line and the next chunk still runs; the command exits

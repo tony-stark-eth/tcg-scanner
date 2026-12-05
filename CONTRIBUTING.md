@@ -12,7 +12,9 @@ make start     # build the images and frontend assets, start the stack
 make help      # list every target
 ```
 
-See the [README](README.md) for configuration and for importing card data.
+See the [README](README.md) for configuration and for importing card data. To add support for another card game's JSON
+format, read [docs/loaders.md](docs/loaders.md) for the loader contract, persistence steps, and current single-loader
+wiring limitation.
 
 ## Before you open a pull request
 
